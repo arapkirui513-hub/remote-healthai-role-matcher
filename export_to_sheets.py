@@ -1,10 +1,20 @@
+import os
+
 import pandas as pd
 import gspread
+from dotenv import load_dotenv
 from google.oauth2.service_account import Credentials
+
+
+load_dotenv()
 
 
 SERVICE_ACCOUNT_FILE = "google_credentials.json"
 GOOGLE_SHEET_NAME = "Remote Role Finder"
+
+# Google account to share a newly created sheet with. A sheet created by a
+# service account is only visible to that service account until shared.
+SHARE_EMAIL_ENV = "GOOGLE_SHEET_SHARE_EMAIL"
 
 
 SCOPES = [
@@ -67,6 +77,21 @@ def export_csv_to_worksheet(spreadsheet, csv_file, worksheet_name):
     print(f"Exported {csv_file} to Google Sheet tab: {worksheet_name}")
 
 
+def share_new_spreadsheet(spreadsheet):
+    email = os.getenv(SHARE_EMAIL_ENV, "").strip()
+
+    if not email:
+        print(
+            f"Not shared: set {SHARE_EMAIL_ENV} in .env to share the new sheet "
+            "with your Google account. Until then only the service account can open it."
+        )
+        return False
+
+    spreadsheet.share(email, perm_type="user", role="writer")
+    print(f"Shared {GOOGLE_SHEET_NAME} with {email}")
+    return True
+
+
 def export_all_csvs_to_google_sheets():
     client = connect_to_google_sheets()
 
@@ -74,8 +99,8 @@ def export_all_csvs_to_google_sheets():
         spreadsheet = client.open(GOOGLE_SHEET_NAME)
     except gspread.SpreadsheetNotFound:
         spreadsheet = client.create(GOOGLE_SHEET_NAME)
-        spreadsheet.share("arapkirui513@gmail.com", perm_type="user", role="writer")
         print(f"Created new Google Sheet: {GOOGLE_SHEET_NAME}")
+        share_new_spreadsheet(spreadsheet)
 
     for csv_file, worksheet_name in CSV_TO_SHEET_MAP.items():
         export_csv_to_worksheet(spreadsheet, csv_file, worksheet_name)

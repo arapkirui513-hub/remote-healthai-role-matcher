@@ -191,6 +191,14 @@ The exporter opens or creates a spreadsheet named:
 Remote Role Finder
 ```
 
+A sheet the service account creates is only visible to that service account. To have a new sheet shared with your own Google account, copy `.env.example` to `.env` and set:
+
+```text
+GOOGLE_SHEET_SHARE_EMAIL=you@example.com
+```
+
+If it is not set, the export still runs and prints a reminder instead of sharing.
+
 ### 5. Run the Pipeline
 
 ```bash
