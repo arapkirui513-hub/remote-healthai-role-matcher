@@ -1,6 +1,9 @@
-requests
-beautifulsoup4
-pandas
-gspread
-google-auth
-python-dotenv
+# Direct dependencies, pinned to the versions the unit tests pass with
+# (Python 3.12, December 2026). Upgrade deliberately: bump a version
+# here, run `pytest`, and let CI confirm.
+requests==2.34.2
+beautifulsoup4==4.15.0
+pandas==3.1.2
+gspread==6.2.1
+google-auth==2.63.7
+python-dotenv==1.2.4
