@@ -1,5 +1,7 @@
 # Remote HealthAI Role Matcher
 
+[![Tests](https://github.com/arapkirui513-hub/remote-healthai-role-matcher/actions/workflows/python-app.yml/badge.svg)](https://github.com/arapkirui513-hub/remote-healthai-role-matcher/actions/workflows/python-app.yml)
+
 **A Python automation pipeline that finds, scores, and prioritizes remote healthcare AI, clinical workflow, product, and data roles.**
 
 This project turns a noisy remote job search into a structured decision workflow. It collects jobs from multiple remote job sources, standardizes the listings, scores them against a healthcare AI/product systems profile, exports recruiter-readable CSVs and syncs priority views to Google Sheets for structured daily review.
@@ -199,6 +201,25 @@ The main script scrapes jobs, scores and prioritizes opportunities, writes CSV o
 
 You can also run integrations separately:
 
+## Tests
+
+59 unit tests cover the pipeline without touching the network or Google Sheets. Job-board responses are faked and CSV outputs are written to a temporary folder.
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+They cover:
+
+- **Text utilities:** whitespace and HTML cleanup, duplicate detection that ignores case and punctuation, and the response shapes the job boards return
+- **Freshness:** posting age from ISO and RSS-style dates, invalid or future dates, and the 3, 7 and 14-day thresholds for freshness and urgency
+- **Scoring:** whole-word term matching, combination bonuses, the 55-point cap for roles without healthcare terms, the softer on-site penalty for remote roles, the 0 to 100 range, role categories and fit thresholds
+- **Processing:** every output file, the 40-point shortlist and 60-point application-ready filters, urgency ordering and the 30-role top-priority limit
+- **Job sources:** field mapping for all six job boards, deduplication, and one failed source or search term not stopping the rest
+
+CI runs them on every push to `main` and every pull request.
+
 ## What This Demonstrates
 
 This project demonstrates:
@@ -220,7 +241,6 @@ It is designed as a portfolio project for healthcare AI operations, product syst
 - Add historical tracking of companies and repeated postings
 - Add salary extraction and normalization
 - Add dashboard views for trends and application status
-- Add tests for scoring, parsing, and source adapters
 
 ## Reliability
 
