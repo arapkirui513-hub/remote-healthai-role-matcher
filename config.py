@@ -130,11 +130,3 @@ LOCATION_PENALTY_TERMS = {
     "hybrid": 8,
     "office requirement": 8,
 }
-
-SOURCE_SEARCH_TERMS = [
-    "healthcare ai",
-    "clinical ai",
-    "medical data",
-    "healthcare product",
-    "healthcare operations",
-]
