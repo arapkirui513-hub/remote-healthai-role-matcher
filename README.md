@@ -199,7 +199,13 @@ python scraper.py
 
 The main script scrapes jobs, scores and prioritizes opportunities, writes CSV outputs, and exports selected files to Google Sheets.
 
-You can also run integrations separately:
+To re-run only the Google Sheets export, using the CSV files from the last pipeline run:
+
+```bash
+python export_to_sheets.py
+```
+
+It needs `google_credentials.json` (step 4). Any CSV that is missing is skipped with a message, and the other tabs are still exported.
 
 ## Tests
 
