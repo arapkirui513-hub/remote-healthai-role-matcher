@@ -1,5 +1,6 @@
 import pandas as pd
 
+from config import TOP_PRIORITY_LIMIT
 from freshness import calculate_posting_age_days, get_apply_urgency, get_freshness_status
 from scoring import classify_role, create_ai_summary, get_fit_status, keyword_match_score
 
@@ -96,7 +97,7 @@ def save_outputs(scored_jobs):
     top_priority_df = top_priority_df.sort_values(
         by=["urgency_rank", "fit_score"],
         ascending=[False, False],
-    ).drop(columns=["urgency_rank"]).head(30)
+    ).drop(columns=["urgency_rank"]).head(TOP_PRIORITY_LIMIT)
 
     top_priority_df.to_csv("remote_jobs_top_priority.csv", index=False)
     print(f"Saved {len(top_priority_df)} top-priority jobs to remote_jobs_top_priority.csv")

@@ -93,6 +93,19 @@ def test_top_priority_is_limited_to_30(outputs):
     assert len(outputs("remote_jobs_top_priority.csv")) == 30
 
 
+def test_top_priority_limit_comes_from_config(outputs, monkeypatch):
+    import processing
+
+    monkeypatch.setattr(processing, "TOP_PRIORITY_LIMIT", 5)
+    scored = process_jobs([
+        job(f"Clinical AI Product Manager {i}", "healthcare machine learning workflow", days=1)
+        for i in range(10)
+    ])
+    save_outputs(scored)
+
+    assert len(outputs("remote_jobs_top_priority.csv")) == 5
+
+
 def test_save_outputs_writes_nothing_for_no_jobs(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
 
